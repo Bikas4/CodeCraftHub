@@ -1,11 +1,13 @@
 from datetime import date
 from uuid import uuid4
 
-from flask import Flask, jsonify, request
+from flask import Flask, jsonify, request, send_from_directory
+from flask_cors import CORS
 
 from storage import read_courses, write_courses
 
 app = Flask(__name__)
+CORS(app)
 
 VALID_STATUSES = {
     "Not Started",
@@ -54,6 +56,11 @@ def validate_course_data(data, partial=False):
         return f"status must be one of: {', '.join(VALID_STATUSES)}"
 
     return None
+
+
+@app.get("/")
+def home():
+    return send_from_directory(app.root_path, "index.html")
 
 
 @app.get("/api/courses")
